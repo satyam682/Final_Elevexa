@@ -80,13 +80,9 @@ export default function FooterSection({ onOpenContact }) {
         <div className="section-container">
           <div className="footer-grid">
             <div className="footer-col-brand">
-              <div className="brand-logo-group">
-                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="32" height="32" rx="8" fill="#FFFFFF" />
-                  <path d="M9 7H23C23.5523 7 24 7.44772 24 8V10C24 10.5523 23.5523 11 23 11H13V14H21C21.5523 14 22 14.4477 22 15V17C22 17.5523 21.5523 18 21 18H13V21H23C23.5523 21 24 21.4477 24 22V24C24 24.5523 23.5523 25 23 25H9C8.44772 25 8 24.5523 8 24V8C8 7.44772 8.44772 7 9 7Z" fill="#000000" />
-                  <circle cx="23" cy="16" r="1.5" fill="#4ADE80" />
-                </svg>
-                <span className="brand-text" style={{ display: 'block' }}>Elevexa</span>
+              <div className="brand-logo-group-footer">
+                <img src="/Elevexa_Emblem.png" alt="Elevexa" className="footer-emblem-icon" />
+                <span className="footer-emblem-text">levexa</span>
               </div>
               <p className="footer-brand-desc">
                 Next-generation agency specializing in Autonomous AI Agents, Custom Web Engineering, and Enterprise Hyper-Automation.

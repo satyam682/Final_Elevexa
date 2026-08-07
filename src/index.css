@@ -143,21 +143,62 @@ html, body {
 }
 
 .brand-logo-group {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: transparent;
-  border: none;
+  background: #000000;
+  border-radius: 9999px;
+  padding: 6px 20px 6px 12px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   cursor: pointer;
-  padding: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
-.brand-text {
-  display: none;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  color: #000000;
+.brand-logo-group:hover {
+  background: #111111;
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.brand-emblem-icon {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-emblem-text {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1;
+}
+
+.brand-logo-group-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-emblem-icon {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-emblem-text {
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @media (min-width: 768px) {
