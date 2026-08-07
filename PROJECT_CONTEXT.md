@@ -76,6 +76,10 @@
     - Red curved dotted arrow pointing toward portrait.
     - Experience tag, bio text, key achievement metrics grid, and LinkedIn/Email action buttons.
     - Right side canvas: Concentric crimson orbital vector rings SVG (`.orbital-rings-svg`), solid crimson circle backdrop, and top rounded arch cutout photo (`border-radius: 140px 140px 0 0`).
+    - **100% Mobile Responsive Overhaul**:
+      - Close `(X)` button styled with `position: sticky; top: 12px; right: 12px; z-index: 100; background: #ffffff; color: #111111; box-shadow: 0 4px 16px rgba(0,0,0,0.3)` so it is **ALWAYS 100% VISIBLE & EASY TO TAP** on mobile screens.
+      - Modal overlay set to `align-items: flex-start; overflow-y: auto;` with dynamic `max-height: calc(100vh - 24px)` so content never gets cut off off-screen.
+      - Portrait photo cleanly ordered at the top (`order: -1`) on mobile screens for a polished mobile app layout.
     - Closes via `X` button, backdrop click, or `ESC` key.
 
 ### Feature 5: Official Favicon & Brand Emblem Asset Integration

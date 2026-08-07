@@ -2365,13 +2365,15 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 20px;
+  align-items: flex-start;
+  padding: 20px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2384,12 +2386,16 @@ html, body {
   position: relative;
   width: 100%;
   max-width: 900px;
+  max-height: calc(100vh - 40px);
   background: #fbf9f5;
   border-radius: 28px;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6);
   animation: modalPopUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   color: #111111;
+  margin: auto 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 @keyframes modalPopUp {
@@ -2399,19 +2405,20 @@ html, body {
 
 .team-modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 10;
-  width: 40px;
-  height: 40px;
+  top: 18px;
+  right: 18px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
   color: #111111;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   transition: all 0.25s ease;
 }
 
@@ -2419,7 +2426,7 @@ html, body {
   background: #e11d48;
   color: #ffffff;
   border-color: #e11d48;
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.05);
 }
 
 .team-modal-body {
@@ -2610,6 +2617,136 @@ html, body {
   border-radius: 140px 140px 0 0;
   display: block;
   filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.25));
+}
+
+/* MOBILE RESPONSIVE OVERRIDES FOR TEAM SECTION & MODAL POPUP */
+@media (max-width: 767px) {
+  .board-directors-section {
+    padding: 44px 16px 54px 16px;
+  }
+
+  .directors-title {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+  }
+
+  .directors-hint {
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  .directors-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .director-card {
+    height: 420px;
+  }
+
+  .team-modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .team-modal-card {
+    border-radius: 20px;
+    max-height: calc(100vh - 24px);
+  }
+
+  .team-modal-close {
+    position: sticky;
+    top: 12px;
+    right: 12px;
+    float: right;
+    margin-bottom: -44px;
+    margin-right: 12px;
+    margin-top: 12px;
+    z-index: 100;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .team-modal-body {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .modal-portrait-col {
+    order: -1;
+    min-height: 230px;
+    max-height: 270px;
+    width: 100%;
+  }
+
+  .portrait-crimson-circle {
+    width: 210px;
+    height: 210px;
+    bottom: -20px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .modal-portrait-photo {
+    height: 210px;
+    max-height: 210px;
+    width: auto;
+    border-radius: 90px 90px 0 0;
+  }
+
+  .modal-content-col {
+    padding: 24px 18px 30px 18px;
+  }
+
+  .modal-member-name {
+    font-size: 1.75rem;
+  }
+
+  .modal-exp-tag {
+    font-size: 11px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+
+  .modal-bio {
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .modal-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .modal-stat-card {
+    padding: 10px;
+  }
+
+  .modal-stat-num {
+    font-size: 18px;
+  }
+
+  .modal-stat-lbl {
+    font-size: 10.5px;
+  }
+
+  .modal-action-row {
+    width: 100%;
+  }
+
+  .modal-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 14px;
+  }
 }
 
 
