@@ -8,10 +8,12 @@ import RoiCalculator from './components/RoiCalculator';
 import ProcessSection from './components/ProcessSection';
 import CaseStudies from './components/CaseStudies';
 import TestimonialsSection from './components/TestimonialsSection';
+import TeamSection from './components/TeamSection';
 import FaqSection from './components/FaqSection';
 import ContactModal from './components/ContactModal';
 import FooterSection from './components/FooterSection';
 import WordReveal from './components/WordReveal';
+import VerticalBarCurtain from './components/VerticalBarCurtain';
 import './index.css';
 
 export default function App() {
@@ -158,6 +160,9 @@ export default function App() {
         </motion.footer>
       </div>
 
+      {/* Hero to Services Scroll Curtain Transition */}
+      <VerticalBarCurtain variant="hero" barCount={26} />
+
       {/* CORE AGENCY SECTIONS */}
       <ServicesSection onOpenContact={handleOpenContact} />
       <AgentSimulator />
@@ -165,7 +170,12 @@ export default function App() {
       <ProcessSection />
       <CaseStudies />
       <TestimonialsSection />
+      <TeamSection />
       <FaqSection />
+
+      {/* Scroll Curtain Transition into Footer CTA Section */}
+      <VerticalBarCurtain variant="footer" barCount={26} />
+
       <FooterSection onOpenContact={handleOpenContact} />
     </div>
   );
