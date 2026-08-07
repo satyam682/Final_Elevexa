@@ -55,11 +55,15 @@
      - Role: `Founder & Product Lead`
      - Past / Executive Role Tag: `Head of Data Analytics & QC @ OnBase`
      - Stats: `15+ Successful Projects`, `40+ Automations Built`
+     - LinkedIn: `https://www.linkedin.com/in/satyam-ai-automation`
+     - Email: `satyamkadavla19@gmail.com`
      - Photo: `public/Satyam.png`
   2. **Harshil Panchal**
      - Role: `Founder & Client Success Management Lead`
      - Past / Executive Role Tag: `Enterprise Client Success & Account Strategy`
      - Stats: `99.4% Client Retention`, `50+ Accounts Managed`
+     - LinkedIn: `https://www.linkedin.com/in/harshilpanchal07/`
+     - Email: `harshil@elevexa.com`
      - Photo: `public/Harshil.png`
 
 - **Visual & Interactive Mechanics**:

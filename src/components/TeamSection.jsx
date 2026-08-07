@@ -27,8 +27,8 @@ export default function TeamSection() {
         { value: '40+', label: 'Automations Built' }
       ],
       socials: {
-        linkedin: 'https://linkedin.com',
-        email: 'mailto:satyam@elevexa.com'
+        linkedin: 'https://www.linkedin.com/in/satyam-ai-automation',
+        email: 'mailto:satyamkadavla19@gmail.com'
       }
     },
     {
@@ -43,7 +43,7 @@ export default function TeamSection() {
         { value: '50+', label: 'Accounts Managed' }
       ],
       socials: {
-        linkedin: 'https://linkedin.com',
+        linkedin: 'https://www.linkedin.com/in/harshilpanchal07/',
         email: 'mailto:harshil@elevexa.com'
       }
     }

@@ -7,7 +7,6 @@ export default function ContactModal({ isOpen, onClose }) {
     name: '',
     email: '',
     service: 'AI Agents & Automation',
-    budget: '$5k - $15k',
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -26,7 +25,6 @@ export default function ContactModal({ isOpen, onClose }) {
       name: '',
       email: '',
       service: 'AI Agents & Automation',
-      budget: '$5k - $15k',
       message: ''
     });
     onClose();
@@ -35,23 +33,23 @@ export default function ContactModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <div className="contact-modal-overlay" onClick={onClose}>
           {/* Backdrop */}
           <motion.div 
             className="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
           />
 
           {/* Modal Container */}
           <motion.div 
             className="modal-card"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            onClick={(e) => e.stopPropagation()}
           >
             <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
               <X size={18} />
@@ -92,30 +90,17 @@ export default function ContactModal({ isOpen, onClose }) {
                     </div>
                   </div>
 
-                  <div className="form-group-row">
-                    <div className="form-field">
-                      <label>Primary Service Needed</label>
-                      <select 
-                        value={formData.service}
-                        onChange={(e) => setFormData({...formData, service: e.target.value})}
-                      >
-                        <option>AI Agents & Automation</option>
-                        <option>Web & Frontend Engineering</option>
-                        <option>Enterprise RAG & Search</option>
-                        <option>Full Agency Stack</option>
-                      </select>
-                    </div>
-                    <div className="form-field">
-                      <label>Estimated Budget</label>
-                      <select 
-                        value={formData.budget}
-                        onChange={(e) => setFormData({...formData, budget: e.target.value})}
-                      >
-                        <option>$5k - $15k</option>
-                        <option>$15k - $30k</option>
-                        <option>$30k - $50k+</option>
-                      </select>
-                    </div>
+                  <div className="form-field">
+                    <label>Primary Service Needed</label>
+                    <select 
+                      value={formData.service}
+                      onChange={(e) => setFormData({...formData, service: e.target.value})}
+                    >
+                      <option>AI Agents & Automation</option>
+                      <option>Web & Frontend Engineering</option>
+                      <option>Enterprise RAG & Search</option>
+                      <option>Full Agency Stack</option>
+                    </select>
                   </div>
 
                   <div className="form-field">
@@ -147,7 +132,7 @@ export default function ContactModal({ isOpen, onClose }) {
               </div>
             )}
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );
