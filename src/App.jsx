@@ -4,7 +4,6 @@ import { Plus, ArrowRight } from 'lucide-react';
 import NavigationMenu from './components/NavigationMenu';
 import AgentSimulator from './components/AgentSimulator';
 import ServicesSection from './components/ServicesSection';
-import RoiCalculator from './components/RoiCalculator';
 import ProcessSection from './components/ProcessSection';
 import CaseStudies from './components/CaseStudies';
 import TestimonialsSection from './components/TestimonialsSection';
@@ -162,7 +161,6 @@ export default function App() {
       {/* CORE AGENCY SECTIONS */}
       <ServicesSection onOpenContact={handleOpenContact} />
       <AgentSimulator />
-      <RoiCalculator onOpenContact={handleOpenContact} />
       <ProcessSection />
       <CaseStudies />
       <TestimonialsSection />

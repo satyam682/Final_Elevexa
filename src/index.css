@@ -1323,26 +1323,48 @@ html, body {
   gap: 6px;
 }
 
-/* TESTIMONIALS SECTION */
+/* TESTIMONIALS SECTION (AUTOMATIC INFINITE SLIDER) */
 .testimonials-section {
   background: #ffffff;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
 }
 
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.testimonials-slider-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 12px 0 24px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.testimonials-slider-track {
+  display: flex;
   gap: 24px;
+  width: max-content;
+  animation: testimonialInfiniteScroll 26s linear infinite;
+  will-change: transform;
 }
 
-@media (min-width: 900px) {
-  .testimonials-grid {
-    grid-template-columns: repeat(3, 1fr);
+.testimonials-slider-container:hover .testimonials-slider-track {
+  animation-play-state: paused;
+}
+
+@keyframes testimonialInfiniteScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-33.3333% - 8px));
   }
 }
 
 .testimonial-card {
+  width: 410px;
+  max-width: 85vw;
+  flex-shrink: 0;
   background: #fafafa;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 20px;

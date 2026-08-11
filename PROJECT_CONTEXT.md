@@ -86,14 +86,21 @@
       - Portrait photo cleanly ordered at the top (`order: -1`) on mobile screens for a polished mobile app layout.
     - Closes via `X` button, backdrop click, or `ESC` key.
 
-### Feature 5: Official Favicon & Brand Emblem Asset Integration
-- **User Requirement**: Set `final_app_icon.png` as the site's official favicon. Extract the sharp **E emblem mark** (with cyan accent line) from the logo and pair it dynamically with crisp **`levexa`** typography inside a sleek obsidian pill container.
+### Feature 6: Removal of ROI Calculator Section
+- **User Requirement**: Remove the `RoiCalculator` component completely from the main landing page.
 - **Key Implementation Details**:
-  - `index.html`: Linked `<link rel="icon" type="image/png" href="/final_app_icon.png" />`.
-  - Python Script: Extracted high-res transparent cutout `public/Elevexa_Emblem.png` (`662x586px`).
-  - `src/App.jsx`: Rendered `<img src="/Elevexa_Emblem.png" />` alongside `<span className="brand-emblem-text">levexa</span>` inside `.brand-logo-group`.
-  - `src/components/FooterSection.jsx`: Rendered large emblem icon alongside `levexa` typography.
-  - `src/index.css`: Styled obsidian pill container (`background: #000000`, `border-radius: 9999px`, `border: 1px solid rgba(255, 255, 255, 0.18)`).
+  - `src/App.jsx`: Removed `RoiCalculator` import and component instance from the main stack.
+
+### Feature 7: Harshil Photo Dark Background Cutout
+- **User Requirement**: Remove the dark studio background box from Harshil's photo (`public/Harshil.png`) so it becomes a clean transparent PNG cutout matching Satyam's photo and blending smoothly over the crimson red backdrop circle.
+- **Key Implementation Details**:
+  - Processed `public/Harshil.png` with background cutout script to make dark studio pixels transparent. Now both Satyam and Harshil portraits blend seamlessly over the crimson backdrop circle.
+
+### Feature 8: Automatic Infinite Horizontal Slider for Testimonials
+- **User Requirement**: Replace static testimonial cards grid with an automatic infinite smooth horizontal slider carousel.
+- **Key Implementation Details**:
+  - `src/components/TestimonialsSection.jsx`: Rendered duplicated testimonials track (`[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS]`).
+  - `src/index.css`: Implemented smooth GPU-accelerated marquee slider (`@keyframes testimonialInfiniteScroll 26s linear infinite`) with edge gradient fade masks and hover-to-pause functionality.
 
 ---
 

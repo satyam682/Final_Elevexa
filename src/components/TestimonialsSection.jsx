@@ -50,47 +50,43 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="testimonials-grid">
-          {TESTIMONIALS.map((item, idx) => (
-            <motion.div 
-              key={item.company}
-              className="testimonial-card"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.12, duration: 0.6 }}
-            >
-              <div className="testimonial-card-top">
-                <div className="stars-row">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="#000000" color="#000000" />
-                  ))}
+        {/* Automatic Infinite Slider Carousel */}
+        <div className="testimonials-slider-container">
+          <div className="testimonials-slider-track">
+            {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
+              <div key={`${item.company}-${idx}`} className="testimonial-card">
+                <div className="testimonial-card-top">
+                  <div className="stars-row">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={14} fill="#000000" color="#000000" />
+                    ))}
+                  </div>
+                  <div className="quote-icon-box">
+                    <Quote size={18} />
+                  </div>
                 </div>
-                <div className="quote-icon-box">
-                  <Quote size={18} />
+
+                <p className="testimonial-quote">"{item.quote}"</p>
+
+                <div className="testimonial-metric-badge">
+                  <span>⚡ {item.metrics}</span>
+                </div>
+
+                <div className="testimonial-author-block">
+                  <div className="author-avatar-circle">
+                    <span>{item.avatarLetter}</span>
+                  </div>
+                  <div className="author-details">
+                    <h4 className="author-name">{item.author}</h4>
+                    <span className="author-company">{item.role}, <strong>{item.company}</strong></span>
+                  </div>
+                  <div className="verified-badge" title="Verified Client">
+                    <CheckCircle2 size={14} color="#000000" />
+                  </div>
                 </div>
               </div>
-
-              <p className="testimonial-quote">"{item.quote}"</p>
-
-              <div className="testimonial-metric-badge">
-                <span>⚡ {item.metrics}</span>
-              </div>
-
-              <div className="testimonial-author-block">
-                <div className="author-avatar-circle">
-                  <span>{item.avatarLetter}</span>
-                </div>
-                <div className="author-details">
-                  <h4 className="author-name">{item.author}</h4>
-                  <span className="author-company">{item.role}, <strong>{item.company}</strong></span>
-                </div>
-                <div className="verified-badge" title="Verified Client">
-                  <CheckCircle2 size={14} color="#000000" />
-                </div>
-              </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
